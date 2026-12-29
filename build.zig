@@ -3,16 +3,14 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
-    const gfm = b.dependency("cmark_gfm", .{ .target = target, .optimize = optimize });
-
     const module = b.createModule(.{
         .root_source_file = b.path("src/main.zig"),
         .target = target,
         .optimize = optimize,
         .link_libc = true,
     });
-    module.linkLibrary(gfm.artifact("cmark-gfm"));
-    module.linkLibrary(gfm.artifact("cmark-gfm-extensions"));
+    module.addIncludePath(b.path("vendor/cmark-gfm"));
+    module.addCSourceFiles(.{ .root = b.path("vendor/cmark-gfm"), .files = cmark_files, .flags = &.{"-std=c99"} });
 
     const exe = b.addExecutable(.{ .name = "blog", .root_module = module });
     b.installArtifact(exe);
@@ -26,3 +24,40 @@ pub fn build(b: *std.Build) void {
     const tests = b.addTest(.{ .root_module = module });
     b.step("test", "Run the tests").dependOn(&b.addRunArtifact(tests).step);
 }
+
+const cmark_files: []const []const u8 = &.{
+    "arena.c",
+    "autolink.c",
+    "blocks.c",
+    "buffer.c",
+    "cmark.c",
+    "cmark_ctype.c",
+    "commonmark.c",
+    "core-extensions.c",
+    "ext_scanners.c",
+    "footnotes.c",
+    "houdini_href_e.c",
+    "houdini_html_e.c",
+    "houdini_html_u.c",
+    "html.c",
+    "inlines.c",
+    "iterator.c",
+    "latex.c",
+    "linked_list.c",
+    "man.c",
+    "map.c",
+    "node.c",
+    "plaintext.c",
+    "plugin.c",
+    "references.c",
+    "registry.c",
+    "render.c",
+    "scanners.c",
+    "strikethrough.c",
+    "syntax_extension.c",
+    "table.c",
+    "tagfilter.c",
+    "tasklist.c",
+    "utf8.c",
+    "xml.c",
+};
