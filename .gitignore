@@ -1,5 +1,8 @@
+compiled/
+out/
+
+# left over from the Zig generator
 .zig-cache/
 zig-out/
 zig-pkg/
 .cache/
-out/

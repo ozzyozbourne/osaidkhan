@@ -22,9 +22,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
+      - uses: Bogdanp/setup-racket@f68b7f25a42492d40396883c12db9a1a160ed7ec # v1.9.1
         with:
-          version: 0.17.1
+          version: '9.4'
+          distribution: full
       - name: Install Typst
         env:
           VERSION: 0.15.1
@@ -35,8 +36,8 @@ jobs:
           echo "$SHA256  typst.tar.xz" | sha256sum -c
           tar xJf typst.tar.xz
           echo "$RUNNER_TEMP/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
-      - run: zig build test
-      - run: zig build run
+      - run: raco test test.rkt
+      - run: racket -y build.rkt
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

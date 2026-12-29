@@ -2,18 +2,20 @@
 My Portfolio
 
 Articles in the style of [Edward Tufte](https://edwardtufte.github.io/tufte-css/), and the
-small static site generator which builds them. The generator is written in Zig. Markdown is
-read by [cmark-gfm](https://github.com/github/cmark-gfm), and equations are turned into
-MathML by [Typst](https://typst.app).
+small static site generator which builds them. The generator is written in Racket. An
+article is text with commands such as `@note{...}`, and each command is a Racket function.
+Equations are turned into MathML by [Typst](https://typst.app).
 
 ## Use
 
-It needs Zig 0.17.1 and Typst 0.15.1.
+It needs [Racket](https://download.racket-lang.org) 9.4 and Typst 0.15.1. The full Racket
+has everything; Minimal Racket also needs
+`raco pkg install at-exp-lib web-server-lib rackunit-lib compiler-lib`.
 
 ```sh
-zig build run            # build the site into out/
-zig build run -- serve   # preview at http://localhost:8137, reloads on each change
-zig build test
+racket -y build.rkt   # build the site into out/
+racket -y serve.rkt   # preview at http://localhost:8137, reloads on each change
+raco test test.rkt
 ```
 
 `out/` is emptied by each build. A push to `master` publishes the site
@@ -21,58 +23,77 @@ zig build test
 
 ## Write
 
-An article is a file in `articles/`; its name becomes the address.
+```text
+@title{What a matrix product does}
+@date{2026-12-27}
+@summary{Shown on the front page.}
 
-```markdown
----
-title: What a matrix product does
-date: 2026-12-28
-series: GPU programming
-summary: Shown on the front page.
-draft: true
----
-A sum like $a x + b y$,[^dot] and a remark.[^-aside]
+A sum like @${a x + b y},@note{A numbered note in the margin.} and a remark.@aside{One
+without a number.}
 
-[^dot]: A numbered note in the margin.
+@eq{mat(a, b; c, d) vec(x, y) = vec(a x + b y, c x + d y)}
 
-[^-aside]: One without a number.
-
-$ mat(a, b; c, d) vec(x, y) = vec(a x + b y, c x + d y) $
-
-<matmul-demo></matmul-demo>
+@demo{matmul}
 ```
 
-- Only `title` is required. Drafts appear in the preview but are not published.
-- `$x$` is in the line, `$ x $` on a line of its own, and `\$` is a dollar sign.
-- `[text](other-article.md)` links to another article.
-- Notes cannot hold lists, quotations or tables.
+- `@title` and `@date` are required. A blank line starts a new paragraph.
+- `@${x}` is an equation in the line, `@eq{x}` one on a line of its own.
+- `@link["gpu-programming/workgroups"]{text}` links to an article, `@link["https://..."]{text}`
+  to another site, and `@image["tiles.svg"]{description}` shows a file beside the article.
+- `@zig|{...}|`, `@wgsl|{...}|` and `@text|{...}|` are blocks of code.
+- An at sign is written `@"@"`.
 
-`articles/features.md` uses every feature.
+`articles/features/index.scrbl` uses every feature.
+
+## Arrange
+
+```text
+articles/
+  features/index.scrbl          /features/, an article with its own files
+  features/tiles.svg
+  gpu-programming/index.scrbl   /gpu-programming/, the title and introduction of a series
+  gpu-programming/workgroups.scrbl    /gpu-programming/workgroups/, a part of it
+```
+
+`a.scrbl` and `a/index.scrbl` are the same page. The parts of a series are in order of date.
+A file beside an article is published only if the article shows it or links to it.
+
+## Add a command
+
+Write a function in `language.rkt`, or in one article with `@(define ...)`:
+
+```racket
+(define (warning . body)                          ; @warning{...}
+  (apply aside `(strong () "Careful: ") body))
+```
+
+- It takes the text between the braces and returns an element: a list with the tag, the
+  attributes (`()` for none) and what is inside.
+- `(error "what is wrong")` stops the build; the file and line are added.
+- `(next-number! 'theorem)` counts from 1 in each article.
+- An element which stands by itself, not in a paragraph, needs its tag in `block-tags`.
+- Another coloured language is one line: `(define js (listing "const let function"))`.
+- A demo needs no function: `@demo{x}` loads `static/demos/x-demo.js`, a custom element.
 
 ## Files
 
 | | |
 |---|---|
 | `articles/` | the articles |
-| `layouts/` | the HTML around them, with `{{names}}` to fill in |
-| `static/` | copied as it is: styles, fonts, pictures |
-| `static/demos/x-demo.js` | the script for `<x-demo>`, a custom element |
+| `static/` | shared files, copied as they are: styles, fonts, demos |
 | `math.typ` | Typst notation shared by all equations |
-| `src/` | the generator; the name of the site is at the top of `main.zig` |
-| `vendor/cmark-gfm/` | the Markdown parser, release 0.29.0.gfm.14 |
+| `language.rkt` | the commands of articles |
+| `layout.rkt` | the HTML around an article, and the front page |
+| `build.rkt` | reads the articles, writes the site |
+| `html.rkt` | elements to HTML, quotes, code colours |
+| `typst.rkt` | all equations in one run of Typst |
+| `page.rkt` | what a page and a series are |
+| `serve.rkt` | the preview |
+
+Two things are unusual. Articles are run as code, so build only those you trust. And `call`
+in `language.rkt` replaces Racket's function call by one which remembers its line, so that a
+mistake is reported where it is.
 
 `static/vendor/three.module.min.js` is three.js 0.188.0, made smaller with
 `esbuild three.module.js --bundle --minify --format=esm`. The licences of the fonts and of
 three.js are beside them.
-
-## Update cmark-gfm
-
-Copy the `.c`, `.h` and `.inc` files of a release from its `src/` and `extensions/` into
-`vendor/cmark-gfm/`, without `main.c`. Four small headers there are not from the release:
-`config.h`, `cmark-gfm_export.h` and `cmark-gfm_version.h`, which CMake would write, and
-`bindings.h`. If the release has new `.c` files, add them to the list in `build.zig`. Then
-make `src/c.zig` again:
-
-```sh
-zig translate-c -lc -Ivendor/cmark-gfm vendor/cmark-gfm/bindings.h > src/c.zig
-```
