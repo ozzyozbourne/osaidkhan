@@ -1,6 +1,6 @@
 #lang racket/base
 ;; The HTML of articles and of the front page. An address with / in front is seen from the front page.
-(require racket/list racket/match "html.rkt" "page.rkt")
+(require racket/list racket/match racket/string "html.rkt" "page.rkt")
 (provide article-page front-page)
 
 (define (layout title . body)
@@ -19,9 +19,12 @@
        (body ()
          (header ()
            (a ([class "logo"] [href "/index.html"]) (span () "osaid") "Khan")
-           (a ([href "/index.html"]) "Articles")
+           (a ([href "/index.html#articles"]) "Articles")
            (a ([href "https://github.com/ozzyozbourne"]) "GitHub"))
-         ,body)))))
+         ,body
+         (footer ()
+           "© 2026 Osaid Khan. Design inspired by "
+           (a ([href "https://www.gingerbill.org"]) "gingerbill.org") "."))))))
 
 (define (link-to p) `(a ([href ,(string-append "/" (page-url p))]) ,(page-title p)))
 
@@ -50,14 +53,32 @@
                  (span () ,(if (pair? after) (list (link-to (first after)) " →") "")))
               "")))
 
+;; Shown on the front page: what it is, the address, and the text of the link
+(define contacts
+  '(("GitHub" "https://github.com/ozzyozbourne" "github.com/ozzyozbourne")))
+
 (define (front-page pages)
   (define-values (series articles) (partition (λ (p) (pair? (parts-of p pages))) pages))
-  (define (year p) (substring (page-date p) 0 4))
   (layout "osaidKhan"
-          '(h1 () "Articles")
+          '(h2 () "Contact Info")
+          `(dl ([class "contacts"])
+             ,(for/list ([c contacts])
+                (match-define (list name address text) c)
+                `((dt () ,name ":") (dd () (a ([href ,address]) ,text)))))
           '(h2 () "Series")
-          `(ul ([class "articles"])
-             ,(for/list ([s series])
-                `(li () ,(link-to s) (span () ,(length (parts-of s pages)) " parts"))))
+          `(div ([class "cards"]) ,(for/list ([s series]) (card s (parts-of s pages))))
+          '(h2 ([id "articles"]) "Articles")
           (for/list ([group (group-by year (reverse articles))])
-            (list `(h2 () ,(year (first group))) (article-list group)))))
+            (list `(h3 () ,(year (first group))) (article-list group)))))
+
+(define (year p) (substring (page-date p) 0 4))
+
+;; A series on the front page: its name on its picture
+(define (card series parts)
+  (define address (string-append "/" (page-url series)))
+  (define count (if (= (length parts) 1) "1 part" (format "~a parts" (length parts))))
+  (define years (remove-duplicates (list (year (first parts)) (year (last parts)))))
+  `(a ([href ,address])
+     ,(for/list ([file (page-cover series)]) `(img ([src ,(string-append address file)] [alt ""])))
+     (b () ,(page-title series))
+     (span () "A series in " ,count ", " ,(string-join years "–"))))

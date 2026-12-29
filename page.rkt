@@ -4,8 +4,9 @@
 (provide (all-defined-out))
 
 ;; An article which has been read. source: "articles/a/b.scrbl"; url: "a/b/"; date: "2026-12-29";
-;; title, summary and body: lists of text, equations and elements such as '(em () "x")
-(struct page (source url title date summary body))
+;; title, summary and body: lists of text, equations and elements such as '(em () "x");
+;; cover: '() or a list with the name of a picture beside the article
+(struct page (source url title date summary cover body))
 
 ;; articles/a.scrbl and articles/a/index.scrbl are both the page a/.
 (define (find-sources)

@@ -40,6 +40,8 @@ without a number.}
 - `@${x}` is an equation in the line, `@eq{x}` one on a line of its own.
 - `@link["gpu-programming/workgroups"]{text}` links to an article, `@link["https://..."]{text}`
   to another site, and `@image["tiles.svg"]{description}` shows a file beside the article.
+- `@cover["cover.jpg"]` in the `index.scrbl` of a series is its picture on the front page,
+  about 1640 by 768 pixels.
 - `@zig|{...}|`, `@wgsl|{...}|` and `@text|{...}|` are blocks of code.
 - An at sign is written `@"@"`.
 
@@ -83,7 +85,7 @@ Write a function in `language.rkt`, or in one article with `@(define ...)`:
 | `static/` | shared files, copied as they are: styles, fonts, demos |
 | `math.typ` | Typst notation shared by all equations |
 | `language.rkt` | the commands of articles |
-| `layout.rkt` | the HTML around an article, and the front page |
+| `layout.rkt` | the HTML around an article, the front page with your contacts, and the footer |
 | `build.rkt` | reads the articles, writes the site |
 | `html.rkt` | elements to HTML, quotes, code colours |
 | `typst.rkt` | all equations in one run of Typst |
