@@ -1,0 +1,13 @@
+.{
+    .name = .blog,
+    .version = "0.1.0",
+    .fingerprint = 0xc0155143628e3ad3,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .cmark_gfm = .{
+            .url = "https://github.com/kristoff-it/cmark-gfm/archive/58c054b81fdf126f0a2d4e079b25a39a4a5181c6.tar.gz",
+            .hash = "cmark_gfm-0.1.0-uQgTK1maFwCCg-Q8XWHN0d_rhFVUIem1qrMKMIZ5BJMR",
+        },
+    },
+    .paths = .{""},
+}
