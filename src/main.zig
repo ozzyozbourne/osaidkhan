@@ -156,7 +156,7 @@ fn list(gpa: Allocator, articles: []const article.Article) ![]const u8 {
         const a = articles[i];
         try w.writeAll("<li>");
         try link(w, "", a, "");
-        inline for (.{ "date", "summary" }) |field| if (@field(a, field).len > 0) {
+        inline for (.{ "summary", "date" }) |field| if (@field(a, field).len > 0) {
             try w.writeAll("<span class=\"" ++ field ++ "\">");
             try highlight.escape(w, @field(a, field));
             try w.writeAll("</span>");

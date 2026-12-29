@@ -1,52 +1,62 @@
-/* After Tufte CSS: https://edwardtufte.github.io/tufte-css/ */
+/* After Tufte CSS (https://edwardtufte.github.io/tufte-css/) and the arrangement of gingerbill.org */
 @font-face { font-family: et-book; src: url(fonts/et-book-roman.woff); font-display: swap; }
 @font-face { font-family: et-book; font-style: italic; src: url(fonts/et-book-italic.woff); font-display: swap; }
-@font-face { font-family: et-book; font-weight: 600 700; src: url(fonts/et-book-semibold.woff); font-display: swap; }
+@font-face { font-family: et-book; font-weight: 600 700; src: url(fonts/et-book-bold.woff); font-display: swap; }
 @font-face { font-family: "STIX Two Math"; src: url(fonts/stix-two-math.woff2); font-display: swap; }
 
-/* Text is 55% of the body, notes stand in the margin to the right of it. */
-html { font-size: 15px; }
-body { width: 87.5%; max-width: 1400px; margin: 0 auto; padding: 1rem 0 4rem 12.5%; box-sizing: border-box;
+/* Text is 60% of the body, notes stand in the margin to the right of it. */
+html { font-size: 15px; --accent: #fd8000; --box: #f7f7f7; --box-line: 1px solid #ccc; }
+body { width: 87.5%; max-width: 1400px; margin: 0 auto; padding: 0 0 4rem 12.5%; box-sizing: border-box;
   background: #fffff8; color: #111; font-family: et-book, Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif; }
-p, pre, h2, h3, h4, ul, ol, blockquote, table, .parts, matmul-demo, shader-demo, cube-demo { width: 55%; box-sizing: border-box; }
+p, pre, h2, h3, h4, ul, ol, blockquote, table, .parts, matmul-demo, shader-demo, cube-demo { width: 60%; box-sizing: border-box; }
 
-h1 { font-weight: 400; font-size: 3.2rem; line-height: 1.1; margin: 3rem 0 .6rem; }
-h2, h3, h4 { font-style: italic; font-weight: 400; font-size: 2.2rem; line-height: 1.1; margin: 2.1rem 0 1rem; }
-h3, h4 { font-size: 1.7rem; }
-p, li, table { font-size: 1.4rem; line-height: 2rem; }
-p { margin: 1.4rem 0; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 2.1rem; padding: 1.4rem 0 .6rem; }
+header a { color: #444; font-size: 1.4rem; font-style: italic; }
+header .logo { color: #333; font: 500 2rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+header .logo span { color: var(--accent); }
+
+h1, h2, h3, h4 { font-weight: 400; line-height: 1.2; }
+h1, h2 { font-size: 3rem; margin: 2rem 0 .5rem; }
+h1 { margin-top: .5rem; }
+h2 { color: #333; }
+h3, h4 { font-style: italic; font-size: 2.2rem; margin: 1.6rem 0 .3rem; }
+p, li, table { font-size: 1.3rem; line-height: 1.8rem; }
+p { margin: 0 0 1.3rem; text-align: justify; hyphens: auto; }
 blockquote { margin: 1.4rem 0; padding: 0 2rem; }
 li p, blockquote p { width: auto; }
 img { max-width: 100%; }
-a { color: inherit; text-underline-offset: .15em; text-decoration-thickness: 1px; }
-.date, .series { color: #666; margin: .2rem 0; }
-article table { border-collapse: collapse; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.series { font-weight: 600; } .series em { font-style: normal; font-weight: 400; }
+article table { border-collapse: collapse; margin: 0 0 1.3rem; }
 article th, article td { text-align: left; padding: .2rem 1rem .2rem 0; border-bottom: 1px solid #ccc; }
 
-pre, code { font-family: Consolas, "Liberation Mono", Menlo, "DejaVu Sans Mono", monospace; font-size: 1rem; line-height: 1.5; }
-p code, li code, td code { font-size: .8em; }
-pre { overflow-x: auto; }
-.kw { color: #7a2a5a; } .st { color: #35651f; } .co { color: #6b6b6b; font-style: italic; } .nu, .bu { color: #1f4e79; }
+pre, code { font-family: Consolas, "Liberation Mono", Menlo, "DejaVu Sans Mono", monospace; font-size: 1rem; line-height: 1.3; color: #333; }
+pre, math[display=block], :not(pre) > code { background: var(--box); border: var(--box-line); border-radius: 2px; }
+pre { margin: 1rem 0 1.3rem; padding: .5rem 1rem; overflow-x: auto; }
+:not(pre) > code { padding: 1px 3px; font-size: .77em; }
+.kw { font-weight: bold; } .st { color: #d14; } .co { color: #887; } .nu, .bu { color: #008080; }
 
 math { font-family: "STIX Two Math", math; }
-math[display=block] { margin: 1.4rem 0; overflow-x: auto; }
+math[display=block] { box-sizing: border-box; padding: .8rem 0; overflow-x: auto; }
 
-.sidenote, .marginnote { float: right; clear: right; width: 50%; margin: .3rem -60% 1rem 0; font-size: 1.1rem; line-height: 1.3; position: relative; }
-li .sidenote, li .marginnote { margin-right: -65%; }
+.sidenote, .marginnote { float: right; clear: right; width: 40%; margin: .3rem -45% 1rem 0; font-size: 1.18rem; line-height: 1.2; position: relative; text-align: left; }
+li .sidenote, li .marginnote { margin-right: -48%; }
 .para { display: block; margin-bottom: .5rem; }
 .sidenote sup + .para { display: inline; }
-.sidenote sup, .sidenote-number { font-size: .75em; vertical-align: super; line-height: 0; }
+.sidenote sup { position: absolute; right: 100%; margin-right: .3em; top: .6em; }
+.sidenote sup, .sidenote-number { color: var(--accent); font-size: .75em; vertical-align: super; line-height: 0; }
 input.margin-toggle, label.margin-toggle:not(.sidenote-number) { display: none; }
 code.block { display: block; white-space: pre; overflow-x: auto; font-size: .9rem; }
 
-nav { font-size: 1.2rem; }
+nav { font-size: 1.3rem; }
 .parts { display: flex; justify-content: space-between; margin-top: 3rem; }
-.articles { list-style: none; padding: 0; } .articles li { margin-bottom: 1.4rem; } .articles span { display: block; }
-.articles .date { font-size: 1.1rem; }
+.articles { list-style: none; padding: 0; } .articles li { margin-bottom: .7rem; } .articles span { display: block; }
+.articles .date { color: #666; }
 
 /* Demos */
 matmul-demo { display: block; margin: 1.4rem 0; font-size: 1.3rem; }
-matmul-demo table { display: inline-table; width: auto; vertical-align: middle; border-left: 1px solid; border-right: 1px solid; margin: 0 .5rem; }
+article matmul-demo table { display: inline-table; width: auto; vertical-align: middle; border-left: 1px solid; border-right: 1px solid; margin: 0 .5rem; }
 matmul-demo td { padding: .3rem .7rem; border: 0; }
 matmul-demo button { all: unset; cursor: pointer; padding: .3rem .7rem; margin: -.3rem -.7rem; }
 matmul-demo button:focus-visible { outline: 2px solid #1f4e79; }
@@ -64,13 +74,13 @@ shader-demo canvas, cube-demo canvas { display: block; width: 100%; aspect-ratio
 
 /* On a narrow screen a note opens in the text, at a tap on its number. */
 @media (max-width: 760px) {
-  body { width: 100%; padding: 1rem 6% 4rem; }
-  h1 { font-size: 2.6rem; }
+  body { width: 100%; padding: 0 6% 4rem; }
+  h1, h2 { font-size: 2.4rem; } h3, h4 { font-size: 1.9rem; }
   p, pre, h2, h3, h4, ul, ol, blockquote, table, .parts, matmul-demo, shader-demo, cube-demo { width: 100%; }
   article table { display: block; overflow-x: auto; }
   article matmul-demo table { display: inline-table; width: auto; }
   label.margin-toggle:not(.sidenote-number) { display: inline; }
-  label.margin-toggle { cursor: pointer; color: #a00; }
+  label.margin-toggle { cursor: pointer; color: var(--accent); }
   .sidenote, .marginnote { display: none; }
   .margin-toggle:checked + .sidenote, .margin-toggle:checked + .marginnote { display: block; float: left; clear: both; width: 95%; margin: 1rem 2.5%; }
 }
