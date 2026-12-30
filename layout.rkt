@@ -18,7 +18,7 @@
          ,(for/list ([d demos]) `(script ([type "module"] [src ,(format "/demos/~a.js" d)]))))
        (body ()
          (header ()
-           (a ([class "logo"] [href "/index.html"]) (span () "osaid") "Khan")
+           (a ([class "logo"] [href "/index.html"]) (span () "Osaid") "Khan")
            (a ([href "/index.html#articles"]) "Articles")
            (a ([href "https://github.com/ozzyozbourne"]) "GitHub"))
          ,body
@@ -55,15 +55,15 @@
 
 ;; Shown on the front page: what it is, the address, and the text of the link
 (define contacts
-  '(("Email" "mailto:khanosaid726@gmail.com" "khanosaid726@gmail.com")
-    ("X" "https://x.com/ozzyk4600" "x.com/ozzyk4600")
+  '(("X" "https://x.com/ozzyk4600" "x.com/ozzyk4600")
+    ("Email" "mailto:khanosaid726@gmail.com" "khanosaid726@gmail.com")
     ("GitHub" "https://github.com/ozzyozbourne" "github.com/ozzyozbourne")
     ("LinkedIn" "https://www.linkedin.com/in/-osaid-khan/" "linkedin.com/in/-osaid-khan")))
 
 ;; The front page shows the newest of each, and links to the page with all of them.
 (define (front-page pages)
   (define-values (series articles) (series-and-articles pages))
-  (layout "osaidKhan"
+  (layout "OsaidKhan"
           '(h2 () "Contact Info")
           `(dl ([class "contacts"])
              ,(for/list ([c contacts])
