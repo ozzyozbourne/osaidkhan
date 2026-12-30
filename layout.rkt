@@ -1,7 +1,7 @@
 #lang racket/base
 ;; The HTML of articles and of the front page. An address with / in front is seen from the front page.
 (require racket/list racket/match racket/string "html.rkt" "page.rkt")
-(provide article-page front-page)
+(provide article-page front-page all-series-page all-articles-page)
 
 (define (layout title . body)
   (define demos (remove-duplicates (map tag-of (find-all demo? body))))
@@ -40,6 +40,7 @@
   (define parts (parts-of p pages))
   (layout (page-title p)
           `(article ()
+             ,(for/list ([file (page-cover p)]) `(img ([class "cover"] [src ,file] [alt ""])))
              (h1 () ,(page-title p))
              ,(if series
                   `(p ([class "series"]) "Part " ,(add1 (length before)) " of " ,(link-to series))
@@ -57,8 +58,9 @@
 (define contacts
   '(("GitHub" "https://github.com/ozzyozbourne" "github.com/ozzyozbourne")))
 
+;; The front page shows the newest of each, and links to the page with all of them.
 (define (front-page pages)
-  (define-values (series articles) (partition (λ (p) (pair? (parts-of p pages))) pages))
+  (define-values (series articles) (series-and-articles pages))
   (layout "osaidKhan"
           '(h2 () "Contact Info")
           `(dl ([class "contacts"])
@@ -66,19 +68,39 @@
                 (match-define (list name address text) c)
                 `((dt () ,name ":") (dd () (a ([href ,address]) ,text)))))
           '(h2 () "Series")
-          `(div ([class "cards"]) ,(for/list ([s series]) (card s (parts-of s pages))))
+          (newest 6 series (λ (some) (series-list some pages)) "/series/" "series")
           '(h2 ([id "articles"]) "Articles")
-          (for/list ([group (group-by year (reverse articles))])
-            (list `(h3 () ,(year (first group))) (article-list group)))))
+          (newest 5 articles articles-by-year "/articles/" "articles")))
+
+(define (newest n items show address name)
+  (if (> (length items) n)
+      (list (show (take items n))
+            `(p ([class "all"]) (a ([href ,address]) ,(format "All ~a ~a →" (length items) name))))
+      (show items)))
+
+(define (all-series-page pages)
+  (define-values (series _) (series-and-articles pages))
+  (layout "Series" '(h1 () "Series") (series-list series pages)))
+(define (all-articles-page pages)
+  (define-values (_ articles) (series-and-articles pages))
+  (layout "Articles" '(h1 () "Articles") (articles-by-year articles)))
+
+;; Newest first; a series is as new as its last part.
+(define (series-and-articles pages)
+  (define-values (series articles) (partition (λ (p) (pair? (parts-of p pages))) (reverse pages)))
+  (define (last-date s) (page-date (last (parts-of s pages))))
+  (values (sort series string>? #:key last-date) articles))
 
 (define (year p) (substring (page-date p) 0 4))
+(define (articles-by-year articles)
+  (for/list ([group (group-by year articles)])
+    (list `(h3 () ,(year (first group))) (article-list group))))
 
-;; A series on the front page: its name on its picture
-(define (card series parts)
-  (define address (string-append "/" (page-url series)))
-  (define count (if (= (length parts) 1) "1 part" (format "~a parts" (length parts))))
-  (define years (remove-duplicates (list (year (first parts)) (year (last parts)))))
-  `(a ([href ,address])
-     ,(for/list ([file (page-cover series)]) `(img ([src ,(string-append address file)] [alt ""])))
-     (b () ,(page-title series))
-     (span () "A series in " ,count ", " ,(string-join years "–"))))
+;; One line for each: its name, and "2 parts, 2026"
+(define (series-list series pages)
+  `(ul ([class "lines"])
+     ,(for/list ([s series])
+        (define parts (parts-of s pages))
+        (define count (if (= (length parts) 1) "1 part" (format "~a parts" (length parts))))
+        (define years (remove-duplicates (list (year (first parts)) (year (last parts)))))
+        `(li () ,(link-to s) (span () ,count ", " ,(string-join years "–"))))))

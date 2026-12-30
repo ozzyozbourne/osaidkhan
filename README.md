@@ -40,8 +40,7 @@ without a number.}
 - `@${x}` is an equation in the line, `@eq{x}` one on a line of its own.
 - `@link["gpu-programming/workgroups"]{text}` links to an article, `@link["https://..."]{text}`
   to another site, and `@image["tiles.svg"]{description}` shows a file beside the article.
-- `@cover["cover.jpg"]` in the `index.scrbl` of a series is its picture on the front page,
-  about 1640 by 768 pixels.
+- `@cover["cover.jpg"]` puts a wide picture above the title, as on the page of a series.
 - `@zig|{...}|`, `@wgsl|{...}|` and `@text|{...}|` are blocks of code.
 - An at sign is written `@"@"`.
 
@@ -58,7 +57,8 @@ articles/
 ```
 
 `a.scrbl` and `a/index.scrbl` are the same page. The parts of a series are in order of date.
-A file beside an article is published only if the article shows it or links to it.
+The front page lists the newest six series and five articles; `/series/` and `/articles/`
+list all. A file beside an article is published only if the article shows it or links to it.
 
 ## Add a command
 

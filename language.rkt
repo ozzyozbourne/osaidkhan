@@ -21,7 +21,7 @@
     (error "a date looks like 2026-12-29"))
   `(date () ,text))
 
-;; The picture of a series on the front page
+;; A wide picture above the title
 (define (cover file) `(cover () ,(own-file file "picture")))
 
 ;; Text
