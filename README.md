@@ -40,7 +40,6 @@ without a number.}
 - `@${x}` is an equation in the line, `@eq{x}` one on a line of its own.
 - `@link["gpu-programming/workgroups"]{text}` links to an article, `@link["https://..."]{text}`
   to another site, and `@image["tiles.svg"]{description}` shows a file beside the article.
-- `@cover["cover.jpg"]` puts a wide picture above the title, as on the page of a series.
 - `@zig|{...}|`, `@wgsl|{...}|` and `@text|{...}|` are blocks of code.
 - An at sign is written `@"@"`.
 

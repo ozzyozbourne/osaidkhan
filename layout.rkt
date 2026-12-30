@@ -40,7 +40,6 @@
   (define parts (parts-of p pages))
   (layout (page-title p)
           `(article ()
-             ,(for/list ([file (page-cover p)]) `(img ([class "cover"] [src ,file] [alt ""])))
              (h1 () ,(page-title p))
              ,(if series
                   `(p ([class "series"]) "Part " ,(add1 (length before)) " of " ,(link-to series))

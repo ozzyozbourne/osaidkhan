@@ -21,9 +21,6 @@
     (error "a date looks like 2026-12-29"))
   `(date () ,text))
 
-;; A wide picture above the title
-(define (cover file) `(cover () ,(own-file file "picture")))
-
 ;; Text
 (define-syntax-rule (define-tags tag ...)
   (begin (define (tag . body) `(tag () ,@body)) ...))

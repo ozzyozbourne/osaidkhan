@@ -25,7 +25,6 @@ p { margin: 0 0 1.3rem; text-align: justify; hyphens: auto; }
 blockquote { margin: 1.4rem 0; padding: 0 2rem; }
 li p, blockquote p { width: auto; }
 img { max-width: 100%; }
-.cover { display: block; width: 60%; aspect-ratio: 3; object-fit: cover; margin: 1rem 0 1.5rem; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .series { font-weight: 600; } .series em { font-style: normal; font-weight: 400; }
@@ -89,7 +88,6 @@ shader-demo canvas, cube-demo canvas { display: block; width: 100%; aspect-ratio
   body { width: 100%; padding: 0 6% 4rem; }
   h1, h2 { font-size: 2.4rem; } h3, h4 { font-size: 1.9rem; }
   p, pre, h2, h3, h4, ul, ol, blockquote, table, .parts, matmul-demo, shader-demo, cube-demo { width: 100%; }
-  .cover { width: 100%; }
   article table { display: block; overflow-x: auto; }
   article matmul-demo table { display: inline-table; width: auto; }
   label.margin-toggle:not(.sidenote-number) { display: inline; }

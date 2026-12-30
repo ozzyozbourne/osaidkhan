@@ -47,7 +47,7 @@
 
 (define (make-page source items)
   (define-values (about body)
-    (partition (λ (x) (memq (tag-of x) '(title date summary cover))) items))
+    (partition (λ (x) (memq (tag-of x) '(title date summary))) items))
   (define (text-of tag) (cond [(assq tag about) => cddr] [else '()]))
   (for ([tag '(title date)] #:unless (assq tag about))
     (error (format "the article has no @~a{...}" tag)))
@@ -56,8 +56,7 @@
     (error (format "~a is the address of the list of all ~a" url url)))
   (unless (or (equal? (folder-of url) "") (article? (folder-of url)))
     (error "the folder of a series needs an index.scrbl with its title"))
-  (page source url (text-of 'title) (first (text-of 'date)) (text-of 'summary) (text-of 'cover)
-        (paragraphs body)))
+  (page source url (text-of 'title) (first (text-of 'date)) (text-of 'summary) (paragraphs body)))
 
 ;; Whatever goes wrong in an article is reported with its file and line.
 (define (stop e)
@@ -83,8 +82,7 @@
     (match x
       [(list (or 'src 'href) (? relative-path? name)) (file-exists? (build-path folder name))]
       [_ #f]))
-  (for ([name (remove-duplicates
-               (append (page-cover p) (map second (find-all own-file? (page-body p)))))])
+  (for ([name (remove-duplicates (map second (find-all own-file? (page-body p))))])
     (define copy (build-path "out" (page-url p) name))
     (make-parent-directory* copy)
     (copy-file (build-path folder name) copy)))
